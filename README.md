@@ -3,7 +3,7 @@
 
 # Telegram Joined Cleaner
 
-<img width="360" height="448" alt="Screenshot 2026-11-08 222559" src="https://github.com/user-attachments/assets/ade8c337-33b2-4cd2-98b1-76b871b631c2" />
+![Joined Cleaner panel](images/panel-en.png)
 
 
 A [Tampermonkey](https://www.tampermonkey.net/) userscript that cleans up the chat list of **Telegram Web K** (`https://web.telegram.org/k/`): it removes the chats Telegram creates when a contact joins Telegram, i.e. the ones that only contain the "*name* joined Telegram" notice.
@@ -16,8 +16,20 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that cleans up the ch
 
 > **Status: version 0.5.1, under testing.** The logic has been tested on a mock page that imitates Telegram Web K, and the **Dry run** (read-only) on the real Telegram; **Archive** and **Delete…** on the real Telegram are still to be completed (see "What is verified").
 
-<img width="369" height="800" alt="Anteprima" src="https://github.com/user-attachments/assets/52067e26-4d6a-4a06-8fe0-a3ffb0f77e45" />
 
+## Screenshots
+
+| Panel (English) | Panel (Italian) |
+| --- | --- |
+| ![Joined Cleaner panel, English](images/panel-en.png) | ![Joined Cleaner panel, Italian](images/panel-it.png) |
+
+| Confirmation before a permanent deletion | Panel language selector |
+| --- | --- |
+| ![Deletion confirmation, English](images/delete-confirm-en.png) | ![Language selector next to Telegram's own language setting](images/language-selector.png) |
+
+The 🧹 button on a phone (screenshot from an early version, 0.1.0; the panel has changed since):
+
+![The 🧹 button on Telegram Web K on a phone](images/phone-launch.png)
 
 ## Installation
 

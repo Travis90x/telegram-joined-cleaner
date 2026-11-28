@@ -12,6 +12,20 @@ Userscript per [Tampermonkey](https://www.tampermonkey.net/) che ripulisce la li
 
 > **Stato: versione 0.5.1, in collaudo.** La logica è stata provata su una pagina finta che imita Telegram Web K e la **Prova** (sola lettura) su Telegram vero; **Archivia** e **Cancella…** sul Telegram vero vanno ancora completate (vedi "Cosa è verificato").
 
+## Schermate
+
+| Pannello (inglese) | Pannello (italiano) |
+| --- | --- |
+| ![Pannello Joined Cleaner in inglese](images/panel-en.png) | ![Pannello Joined Cleaner in italiano](images/panel-it.png) |
+
+| Conferma prima di una cancellazione definitiva | Scelta della lingua del pannello |
+| --- | --- |
+| ![Conferma di cancellazione in italiano](images/delete-confirm-it.png) | ![Scelta della lingua accanto alla lingua di Telegram](images/language-selector.png) |
+
+Il pulsante 🧹 sul telefono (schermata di una versione iniziale, la 0.1.0; il pannello è cambiato da allora):
+
+![Il pulsante 🧹 su Telegram Web K da telefono](images/phone-launch.png)
+
 ## Installazione
 
 1. Installa Tampermonkey (Chrome, Edge, Firefox).
