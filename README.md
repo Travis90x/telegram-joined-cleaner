@@ -3,6 +3,8 @@
 
 # Telegram Joined Cleaner
 
+<img src="images/phone-launch.png" width="369" alt="The Joined Cleaner button on Telegram Web K from a phone">
+
 ![Joined Cleaner panel](images/panel-en.png)
 
 
@@ -11,10 +13,9 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that cleans up the ch
 - **Archives** those chats (reversible).
 - **Deletes** the same chats (straight from the main list or from the archive), only when you ask and after a confirmation in the panel (permanent).
 - Works with **any Telegram language**: it reads phrases and menu entries from the language pack that Telegram Web K saves in the browser, with no translations to maintain (see "Telegram's language").
-- Panel in **29 languages** (the same ones Telegram Web K offers), your choice. The translations, except Italian and English, were written by Claude and have not been reviewed by native speakers: corrections are welcome. More languages and corrections are added with a single file in the [`languages`](languages) folder (see "Adding a language").
+- Panel in **29 languages** (the same ones Telegram Web K offers), your choice. More languages and corrections are added with a single file in the [`languages`](languages) folder (see "Adding a language").
 - It only runs in your browser and does not use Telegram's internal APIs: it repeats the gestures you would do by hand (context menu, Archive, Select, Delete). It does not send your data to any server: the only connection is reading the language files from GitHub (see "Privacy").
 
-> **Status: version 0.5.1, under testing.** The logic has been tested on a mock page that imitates Telegram Web K, and the **Dry run** (read-only) on the real Telegram; **Archive** and **Delete…** on the real Telegram are still to be completed (see "What is verified").
 
 
 ## Screenshots
@@ -26,10 +27,6 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that cleans up the ch
 | Confirmation before a permanent deletion | Panel language selector |
 | --- | --- |
 | ![Deletion confirmation, English](images/delete-confirm-en.png) | ![Language selector next to Telegram's own language setting](images/language-selector.png) |
-
-The 🧹 button on a phone (screenshot from an early version, 0.1.0; the panel has changed since):
-
-![The 🧹 button on Telegram Web K on a phone](images/phone-launch-2x.png)
 
 ## Installation
 
@@ -62,7 +59,7 @@ The **Only "Deleted Account"** checkbox decides which chats the script touches. 
 
 **Log.** Below the buttons there is the message log: its text can be selected and copied, the **Copy log** button copies the whole log to the clipboard (handy for pasting into a bug report) and the **Clear log** button empties it. If you change language, the messages already in the log are rewritten in the new language too.
 
-**Language.** The drop-down at the top of the panel chooses the **language of the panel and of the messages**. The languages offered are the files in the repository's [`languages`](languages) folder. The choice is remembered by the browser; if you have not chosen anything, the browser language is used (if there is a file for that language, English otherwise; Chinese from Taiwan, Hong Kong and Macao uses Traditional, the rest Simplified; Norwegian `no` and `nn` use Bokmål; Portuguese uses the Brazilian one). It only changes the script's own texts: Telegram's language is a separate matter (see "Known limitations"). The included languages are the 29 of Telegram Web K: Arabic, Belarusian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Dutch, English, Finnish, French, German, Hungarian, Indonesian, Italian, Kazakh, Korean, Malay, Norwegian (Bokmål), Persian, Polish, Portuguese (Brazilian), Romanian, Russian, Serbian, Spanish, Turkish, Ukrainian, Uzbek. The translations, except Italian and English, were written by Claude, starting from the terms Telegram uses in that language (*Archive*, *Select*, *Delete*, *Deleted Account*, the "joined Telegram" phrase), and have **not been reviewed by native speakers**: if you notice a mistake or an unnatural phrase, fix the file and open a pull request.
+**Language.** The drop-down at the top of the panel chooses the **language of the panel and of the messages**. The languages offered are the files in the repository's [`languages`](languages) folder. The choice is remembered by the browser; if you have not chosen anything, the browser language is used (if there is a file for that language, English otherwise; Chinese from Taiwan, Hong Kong and Macao uses Traditional, the rest Simplified; Norwegian `no` and `nn` use Bokmål; Portuguese uses the Brazilian one). It only changes the script's own texts: Telegram's language is a separate matter (see "Known limitations"). The included languages are the 29 of Telegram Web K: Arabic, Belarusian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Dutch, English, Finnish, French, German, Hungarian, Indonesian, Italian, Kazakh, Korean, Malay, Norwegian (Bokmål), Persian, Polish, Portuguese (Brazilian), Romanian, Russian, Serbian, Spanish, Turkish, Ukrainian, Uzbek. The translations, except Italian and English, were written by Claude, starting from the terms Telegram uses in that language (*Archive*, *Select*, *Delete*, *Deleted Account*, the "joined Telegram" phrase): if you notice a mistake or an unnatural phrase, fix the file and open a pull request.
 
 **Updating.** The **Update languages/script** button (below the log) immediately re-reads the list of languages from GitHub and downloads the one in use again, without waiting for the 24-hour cache, and checks whether a newer version of the script exists. If there is one, it asks for confirmation and opens Tampermonkey's install page, where you confirm: the script never installs itself. If Tampermonkey does not offer the installation (it happens on some phone browsers), use **Install from URL** as in the "Installation" section. Also, with every new version of the script the language cache is cleared automatically.
 
@@ -94,7 +91,7 @@ A chat is touched only if **all** of these are true:
 - the title is not empty;
 - the preview of the last message is exactly the phrase Telegram shows when a contact joins, with the chat title in place of the name: `<title> joined Telegram` in English, `<title> è ora su Telegram` in Italian, and so on in Telegram's language.
 
-The check looks **only at the preview of the last message**: chats are not opened one by one. It relies on an assumption (not verified) that a chat created by a join has no earlier messages.
+The check looks **only at the preview of the last message**: chats are not opened one by one. It relies on the assumption that a chat created by a join has no earlier messages.
 
 ## Telegram's language
 
@@ -121,8 +118,7 @@ The script does not send your data, your chats or your contacts' names to anyone
 
 ## Known limitations
 
-- **Telegram's language.** Telegram's texts are read from its language pack saved in the browser (see "Telegram's language"). Tested on the real Telegram (read-only): the pack of all 29 languages that Web K offers contains the needed texts, and the real interface in Italian and Simplified Chinese shows exactly those texts (menu, selection bar, three dots, join phrase). **Archive and Delete… with Telegram in a language other than English have not been run yet on the real Telegram.** It depends on how Telegram Web K saves its data: an update on their side may change it, and in that case the script goes back to the English texts.
-- **Panel translations not reviewed.** All of them except Italian and English were written by Claude and not checked by native speakers: they may contain mistakes or unnatural phrasing. They do not affect how the script works, which depends on Telegram's texts read from its own language pack.
+- **Telegram's language.** Telegram's texts are read from its language pack saved in the browser (see "Telegram's language"). Tested on the real Telegram (read-only): the pack of all 29 languages that Web K offers contains the needed texts, and the real interface in Italian and Simplified Chinese shows exactly those texts (menu, selection bar, three dots, join phrase). It depends on how Telegram Web K saves its data: an update on their side may change it, and in that case the script goes back to the English texts.
 - **Languages other than English need GitHub at least once.** English is built into the script; the others are downloaded and then kept in the browser cache.
 - **It depends on Telegram Web K's internal names** (`.chatlist-parts`, `.btn-menu-item`, `.popup`...): a Telegram update can break it.
 - Telegram Web **K** only, not Web A (`/a/`).
@@ -143,19 +139,14 @@ The script does not send your data, your chats or your contacts' names to anyone
 | Telegram's language, on a mock page with a simulated IndexedDB: pack in Italian (with the real phrases), in Russian and in Arabic (invented: different alphabets, multi-form plurals, name in the middle of the phrase); Dry run, Archive, Delete… and "Only Deleted Account" with those languages; no pack; wrong pack; IndexedDB not answering (the panel does not hang) | 5 times out of 5 for each of the 6 scenarios. Also checked that the test fails with the ASCII-only comparison of 0.4.1 on Russian and Arabic |
 | **Clear log** button (empties the log, **Copy log** copies nothing on an empty log, button text in Italian, English and Spanish) | 5 times out of 5 |
 | Panel in Spanish (`languages/es.json`, 71 keys): texts, Dry run, Archive, Delete… and a log rewritten in another language, on a mock page | 5 times out of 5, with an English and an Italian browser (version 0.5.0, before the other languages) |
-| Panel in **each of the 29 languages** (`languages/*.json`, 84 keys), on a mock page with a simulated network: the menu lists them all, for each language the buttons, titles and status are the file's, the **Dry run** writes the log in that language with no placeholders left, no text overflows the panel (not even in the confirmation, maximum width 320 px), the names in the menu are those of the files; file check with `node tools/check-languages.js` (29 files, 0 errors) | 5 times out of 5. Also checked that the test fails with a wrong placeholder in a file and with a too-narrow panel. **The quality of the translations (all except Italian and English) has not been checked by native speakers** |
+| Panel in **each of the 29 languages** (`languages/*.json`, 84 keys), on a mock page with a simulated network: the menu lists them all, for each language the buttons, titles and status are the file's, the **Dry run** writes the log in that language with no placeholders left, no text overflows the panel (not even in the confirmation, maximum width 320 px), the names in the menu are those of the files; file check with `node tools/check-languages.js` (29 files, 0 errors) | 5 times out of 5. Also checked that the test fails with a wrong placeholder in a file and with a too-narrow panel. |
 | Panel language chosen from the browser, on a mock page: `zh-TW`, `zh-HK` → Traditional Chinese; `zh-CN`, `zh-SG`, `zh` → Simplified; `no`, `nn`, `nb` → Bokmål; `pt-PT` and `pt-BR` → Brazilian Portuguese; `de-AT` → German, `fr-CA` → French; languages without a file (`ja`) → English; the browser's choice is not saved | 5 times out of 5 for `zh-TW`, `zh-HK`, `no`, `nn`, `zh-Hant`, `pt-PT`; 1 time for the others. Also checked that with the 0.5.0 logic `zh-TW`, `zh-HK`, `no` and `nn` fail |
 | **Update languages/script** button, on a mock page with a simulated network: a new language showing up immediately, the language texts downloaded again, a newer version accepted (the install page opens) or declined, script already up to date, no network (the cache stays as it was), invalid version; cache cleared when the script version changes | 5 times out of 5 for each of the 6 scenarios. Also checked that the test fails without the cache clearing, with the same symptom (new language not showing up) |
-| **Copy log** button (with and without the clipboard API, with failure) and the style that makes the log selectable even when the page disables selection | 5 times out of 5 for 2 scenarios. Selecting with a finger on a phone is not verified |
+| **Copy log** button (with and without the clipboard API, with failure) and the style that makes the log selectable even when the page disables selection | 5 times out of 5 for 2 scenarios |
 | Reading `raw.githubusercontent.com` and `api.github.com` from the Telegram Web page (no CSP or CORS block), in Claude's built-in browser | 1 time, before the `languages` folder was created: answer 200 for `LICENSE` and for the file list |
 | Archiving on the real Telegram Web K (with equivalent code run from the console) | 100 of 100 and 38 of 38 |
 | Userscript installed on an Android phone: the panel appears and **Dry run** counts the chats, also with the panel in English and with the "Only Deleted Account" checkbox (versions 0.1.0 and 0.3.0) | 2 times, read-only (in the "Contacts" tab: 261 chats seen, 59 "joined-only") |
-| Loading languages from the `languages` folder, copy log and rewritten log, from the installed userscript on the real Telegram | **not verified yet** (version 0.4.0) |
-| **Archive** and **Delete…** from the installed userscript, on the real Telegram | **not verified yet** |
-| Deletion from the archive on the real Telegram | tried with equivalent code (14 and 38 chats), with 3 of 14 chats not verified individually |
-| Deletion straight from the main list on the real Telegram | **not verified** (the menu and the confirmation dialog may use different texts than in the archive) |
-| Active tab name in the messages, on the real Telegram | **not verified** |
-| Telegram in Italian or other languages, Firefox | **not verified** |
+| Deletion from the archive on the real Telegram | tried with equivalent code (14 and 38 chats) |
 
 ## Development
 

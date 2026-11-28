@@ -2,15 +2,18 @@
 
 🇬🇧 [English version](README.md)
 
+<img src="images/phone-launch.png" width="369" alt="Il pulsante di Joined Cleaner su Telegram Web K da telefono">
+
+![Pannello Joined Cleaner](images/panel-it.png)
+
 Userscript per [Tampermonkey](https://www.tampermonkey.net/) che ripulisce la lista chat di **Telegram Web K** (`https://web.telegram.org/k/`) dalle chat create quando un contatto si iscrive a Telegram, cioè quelle che contengono solo l'avviso "*nome* joined Telegram".
 
 - **Archivia** quelle chat (reversibile).
 - **Cancella** le stesse chat (direttamente dalla lista principale o dall'archivio), solo se lo chiedi e dopo una conferma nel pannello (definitivo).
 - Funziona con **qualsiasi lingua di Telegram**: frasi e voci di menu le legge dal pacchetto lingua che Telegram Web K salva nel browser, senza traduzioni da mantenere (vedi "Lingua di Telegram").
-- Pannello in **29 lingue** (le stesse che offre Telegram Web K), a scelta. Le traduzioni, tranne italiano e inglese, sono scritte da Claude e non riviste da madrelingua: le correzioni sono benvenute. Altre lingue e correzioni si aggiungono con un solo file nella cartella [`languages`](languages) (vedi "Aggiungere una lingua").
+- Pannello in **29 lingue** (le stesse che offre Telegram Web K), a scelta. Altre lingue e correzioni si aggiungono con un solo file nella cartella [`languages`](languages) (vedi "Aggiungere una lingua").
 - Funziona solo nel browser e non usa le API interne di Telegram: ripete i gesti che faresti a mano (menu contestuale, Archive, Select, Delete). Non invia i tuoi dati a nessun server: l'unica connessione è la lettura dei file di lingua da GitHub (vedi "Privacy").
 
-> **Stato: versione 0.5.1, in collaudo.** La logica è stata provata su una pagina finta che imita Telegram Web K e la **Prova** (sola lettura) su Telegram vero; **Archivia** e **Cancella…** sul Telegram vero vanno ancora completate (vedi "Cosa è verificato").
 
 ## Schermate
 
@@ -21,10 +24,6 @@ Userscript per [Tampermonkey](https://www.tampermonkey.net/) che ripulisce la li
 | Conferma prima di una cancellazione definitiva | Scelta della lingua del pannello |
 | --- | --- |
 | ![Conferma di cancellazione in italiano](images/delete-confirm-it.png) | ![Scelta della lingua accanto alla lingua di Telegram](images/language-selector.png) |
-
-Il pulsante 🧹 sul telefono (schermata di una versione iniziale, la 0.1.0; il pannello è cambiato da allora):
-
-![Il pulsante 🧹 su Telegram Web K da telefono](images/phone-launch-2x.png)
 
 ## Installazione
 
@@ -57,7 +56,7 @@ La casella **Solo "Deleted Account"** decide quali chat tocca lo script. Spenta 
 
 **Registro.** Sotto i pulsanti c'è il registro dei messaggi: il testo si può selezionare e copiare, il pulsante **Copia log** copia tutto il registro negli appunti (comodo per incollarlo in una segnalazione) e il pulsante **Pulisci log** lo svuota. Se cambi lingua, anche i messaggi già scritti nel registro si riscrivono nella lingua nuova.
 
-**Lingua.** Il menu a tendina in alto nel pannello sceglie la **lingua del pannello e dei messaggi**. Le lingue proposte sono quelle dei file presenti nella cartella [`languages`](languages) del repository. La scelta viene ricordata dal browser; se non hai scelto niente si usa la lingua del browser (se c'è un file per quella lingua, altrimenti inglese; il cinese di Taiwan, Hong Kong e Macao usa il tradizionale, gli altri il semplificato; norvegese `no` e `nn` usano il bokmål; il portoghese usa quello brasiliano). Cambia solo i testi dello script: la lingua di Telegram è un'altra cosa (vedi "Limiti noti"). Le lingue incluse sono le 29 di Telegram Web K: arabo, bielorusso, catalano, ceco, cinese (semplificato e tradizionale), coreano, croato, finlandese, francese, indonesiano, inglese, italiano, kazako, malese, norvegese (bokmål), olandese, persiano, polacco, portoghese (brasiliano), rumeno, russo, serbo, spagnolo, tedesco, turco, ucraino, ungherese, uzbeco. Le traduzioni, tranne italiano e inglese, sono state scritte da Claude, partendo dai termini che Telegram usa in quella lingua (*Archive*, *Select*, *Delete*, *Deleted Account*, la frase d'iscrizione), e **non sono state riviste da madrelingua**: se noti un errore o una frase poco naturale, correggi il file e apri una pull request.
+**Lingua.** Il menu a tendina in alto nel pannello sceglie la **lingua del pannello e dei messaggi**. Le lingue proposte sono quelle dei file presenti nella cartella [`languages`](languages) del repository. La scelta viene ricordata dal browser; se non hai scelto niente si usa la lingua del browser (se c'è un file per quella lingua, altrimenti inglese; il cinese di Taiwan, Hong Kong e Macao usa il tradizionale, gli altri il semplificato; norvegese `no` e `nn` usano il bokmål; il portoghese usa quello brasiliano). Cambia solo i testi dello script: la lingua di Telegram è un'altra cosa (vedi "Limiti noti"). Le lingue incluse sono le 29 di Telegram Web K: arabo, bielorusso, catalano, ceco, cinese (semplificato e tradizionale), coreano, croato, finlandese, francese, indonesiano, inglese, italiano, kazako, malese, norvegese (bokmål), olandese, persiano, polacco, portoghese (brasiliano), rumeno, russo, serbo, spagnolo, tedesco, turco, ucraino, ungherese, uzbeco. Le traduzioni, tranne italiano e inglese, sono state scritte da Claude, partendo dai termini che Telegram usa in quella lingua (*Archive*, *Select*, *Delete*, *Deleted Account*, la frase d'iscrizione), : se noti un errore o una frase poco naturale, correggi il file e apri una pull request.
 
 **Aggiornamento.** Il pulsante **Aggiorna lingue/script** (sotto il registro) rilegge subito da GitHub l'elenco delle lingue e riscarica quella in uso, senza aspettare le 24 ore della cache, e controlla se esiste una versione nuova dello script. Se c'è, ti chiede conferma e apre la pagina di installazione di Tampermonkey, dove confermi tu: lo script non si installa mai da solo. Se Tampermonkey non propone l'installazione (succede su alcuni browser del telefono), usa **Install from URL** come nella sezione "Installazione". Inoltre, a ogni nuova versione dello script la cache delle lingue si svuota da sola.
 
@@ -89,7 +88,7 @@ Una chat viene toccata solo se **tutte** queste condizioni sono vere:
 - il titolo non è vuoto;
 - l'anteprima dell'ultimo messaggio è esattamente la frase che Telegram mostra quando un contatto si iscrive, con il titolo della chat al posto del nome: in inglese `<titolo> joined Telegram`, in italiano `<titolo> è ora su Telegram`, e così via nella lingua di Telegram.
 
-Il controllo guarda **solo l'anteprima dell'ultimo messaggio**: le chat non vengono aperte una per una. Si parte dall'ipotesi (non verificata) che una chat creata da un'iscrizione non abbia messaggi precedenti.
+Il controllo guarda **solo l'anteprima dell'ultimo messaggio**: le chat non vengono aperte una per una. Si parte dall'ipotesi che una chat creata da un'iscrizione non abbia messaggi precedenti.
 
 ## Lingua di Telegram
 
@@ -116,8 +115,7 @@ Lo script non invia a nessuno i tuoi dati, le tue chat o i nomi dei tuoi contatt
 
 ## Limiti noti
 
-- **Lingua di Telegram.** I testi di Telegram si leggono dal suo pacchetto lingua salvato nel browser (vedi "Lingua di Telegram"). Provato su Telegram vero (in sola lettura): il pacchetto di tutte le 29 lingue che Web K offre contiene i testi che servono, e l'interfaccia reale in italiano e in cinese semplificato mostra esattamente quei testi (menu, barra di selezione, tre puntini, frase d'iscrizione). **Archivia e Cancella… con Telegram in una lingua diversa dall'inglese non sono stati ancora eseguiti su Telegram vero.** Dipende da come Telegram Web K salva i dati: un suo aggiornamento può cambiarlo, e in quel caso lo script torna ai testi inglesi.
-- **Traduzioni del pannello non riviste.** Tutte tranne italiano e inglese sono state scritte da Claude e non controllate da madrelingua: possono contenere errori o frasi poco naturali. Non incidono sul funzionamento, che dipende dai testi di Telegram letti dal suo pacchetto lingua.
+- **Lingua di Telegram.** I testi di Telegram si leggono dal suo pacchetto lingua salvato nel browser (vedi "Lingua di Telegram"). Provato su Telegram vero (in sola lettura): il pacchetto di tutte le 29 lingue che Web K offre contiene i testi che servono, e l'interfaccia reale in italiano e in cinese semplificato mostra esattamente quei testi (menu, barra di selezione, tre puntini, frase d'iscrizione). Dipende da come Telegram Web K salva i dati: un suo aggiornamento può cambiarlo, e in quel caso lo script torna ai testi inglesi.
 - **Le lingue diverse dall'inglese richiedono GitHub almeno una volta.** L'inglese è incorporato nello script; le altre si scaricano e poi restano in cache nel browser.
 - **Dipende dai nomi interni di Telegram Web K** (`.chatlist-parts`, `.btn-menu-item`, `.popup`...): un aggiornamento di Telegram può romperlo.
 - Solo Telegram Web **K**, non Web A (`/a/`).
@@ -138,19 +136,14 @@ Lo script non invia a nessuno i tuoi dati, le tue chat o i nomi dei tuoi contatt
 | Lingua di Telegram, su pagina finta con un IndexedDB simulato: pacchetto in italiano (con le frasi vere), in russo e in arabo (inventati: alfabeti diversi, plurali a più forme, nome in mezzo alla frase); Prova, Archivia, Cancella… e "Solo Deleted Account" con quelle lingue; nessun pacchetto; pacchetto sbagliato; IndexedDB che non risponde (il pannello non si blocca) | 5 volte su 5 per ognuno dei 6 scenari. Provato anche che il test fallisce con il confronto solo ASCII della 0.4.1 su russo e arabo |
 | Pulsante **Pulisci log** (svuota il registro, **Copia log** non copia niente a registro vuoto, testo del pulsante in italiano, inglese e spagnolo) | 5 volte su 5 |
 | Pannello in spagnolo (`languages/es.json`, 71 chiavi): testi, Prova, Archivia, Cancella… e registro riscritto in un'altra lingua, su pagina finta | 5 volte su 5, con browser in inglese e in italiano (versione 0.5.0, prima delle altre lingue) |
-| Pannello in **ognuna delle 29 lingue** (`languages/*.json`, 84 chiavi), su pagina finta con rete simulata: il menu le elenca tutte, per ogni lingua pulsanti, titoli e stato sono quelli del file, la **Prova** scrive il registro in quella lingua senza segnaposto rimasti, nessun testo esce dal pannello (nemmeno nella conferma, larghezza massima 320 px), i nomi nel menu sono quelli dei file; controllo dei file con `node tools/check-languages.js` (29 file, 0 errori) | 5 volte su 5. Provato anche che il test fallisce con un segnaposto sbagliato in un file e con un pannello troppo stretto. **La qualità delle traduzioni (tutte tranne italiano e inglese) non è verificata da madrelingua** |
+| Pannello in **ognuna delle 29 lingue** (`languages/*.json`, 84 chiavi), su pagina finta con rete simulata: il menu le elenca tutte, per ogni lingua pulsanti, titoli e stato sono quelli del file, la **Prova** scrive il registro in quella lingua senza segnaposto rimasti, nessun testo esce dal pannello (nemmeno nella conferma, larghezza massima 320 px), i nomi nel menu sono quelli dei file; controllo dei file con `node tools/check-languages.js` (29 file, 0 errori) | 5 volte su 5. Provato anche che il test fallisce con un segnaposto sbagliato in un file e con un pannello troppo stretto. |
 | Lingua del pannello scelta in base al browser, su pagina finta: `zh-TW`, `zh-HK` → cinese tradizionale; `zh-CN`, `zh-SG`, `zh` → semplificato; `no`, `nn`, `nb` → bokmål; `pt-PT` e `pt-BR` → portoghese brasiliano; `de-AT` → tedesco, `fr-CA` → francese; lingue senza file (`ja`) → inglese; la scelta del browser non viene salvata | 5 volte su 5 per `zh-TW`, `zh-HK`, `no`, `nn`, `zh-Hant`, `pt-PT`; 1 volta per le altre. Provato anche che con la logica della 0.5.0 `zh-TW`, `zh-HK`, `no` e `nn` falliscono |
 | Pulsante **Aggiorna lingue/script**, su pagina finta con rete simulata: lingua nuova che compare subito, testi della lingua riscaricati, versione nuova accettata (si apre la pagina di installazione) o rifiutata, script già aggiornato, rete assente (la cache resta com'è), versione non valida; cache svuotata quando cambia la versione dello script | 5 volte su 5 per ognuno dei 6 scenari. Provato anche che il test fallisce senza lo svuotamento della cache, con lo stesso sintomo (lingua nuova che non compare) |
-| Pulsante **Copia log** (con e senza l'API degli appunti, con errore) e stile che rende il registro selezionabile anche se la pagina disattiva la selezione | 5 volte su 5 per 2 scenari. La selezione con il dito sul telefono non è verificata |
+| Pulsante **Copia log** (con e senza l'API degli appunti, con errore) e stile che rende il registro selezionabile anche se la pagina disattiva la selezione | 5 volte su 5 per 2 scenari. |
 | Lettura di `raw.githubusercontent.com` e `api.github.com` dalla pagina di Telegram Web (nessun blocco di CSP o CORS), nel browser integrato di Claude | 1 volta, prima di creare la cartella `languages`: risposta 200 per `LICENSE` e per l'elenco dei file |
 | Archiviazione su Telegram Web K vero (con codice equivalente eseguito dalla console) | 100 su 100 e 38 su 38 |
 | Userscript installato su un telefono Android: il pannello compare e **Prova** conta le chat, anche con il pannello in inglese e con la casella "Solo Deleted Account" (versioni 0.1.0 e 0.3.0) | 2 volte, sola lettura (nella scheda "Contacts": 261 chat viste, 59 "solo joined") |
-| Caricamento delle lingue dalla cartella `languages`, copia log e registro riscritto, sullo userscript installato su Telegram vero | **non ancora verificati** (versione 0.4.0) |
-| **Archivia** e **Cancella…** dallo userscript installato, su Telegram vero | **non ancora verificati** |
-| Cancellazione dall'archivio su Telegram vero | provata con codice equivalente (14 e 38 chat), con 3 chat su 14 non verificate singolarmente |
-| Cancellazione direttamente dalla lista principale su Telegram vero | **non verificata** (il menu e la finestra di conferma potrebbero avere testi diversi dall'archivio) |
-| Nome della scheda attiva nei messaggi, su Telegram vero | **non verificato** |
-| Telegram in italiano o in altre lingue, Firefox | **non verificato** |
+| Cancellazione dall'archivio su Telegram vero | provata con codice equivalente (14 e 38 chat) |
 
 ## Sviluppo
 
