@@ -29,7 +29,7 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that cleans up the ch
 
 The 🧹 button on a phone (screenshot from an early version, 0.1.0; the panel has changed since):
 
-![The 🧹 button on Telegram Web K on a phone](images/phone-launch.png)
+![The 🧹 button on Telegram Web K on a phone](images/phone-launch-2x.png)
 
 ## Installation
 

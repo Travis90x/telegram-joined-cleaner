@@ -24,7 +24,7 @@ Userscript per [Tampermonkey](https://www.tampermonkey.net/) che ripulisce la li
 
 Il pulsante 🧹 sul telefono (schermata di una versione iniziale, la 0.1.0; il pannello è cambiato da allora):
 
-![Il pulsante 🧹 su Telegram Web K da telefono](images/phone-launch.png)
+![Il pulsante 🧹 su Telegram Web K da telefono](images/phone-launch-2x.png)
 
 ## Installazione
 
